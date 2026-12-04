@@ -1,21 +1,21 @@
 # Flashforge
 
-Intégration Flashforge pour Gladys Assistant.
-
-## Installation
-
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Flashforge** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Suivez votre imprimante 3D Flashforge depuis Gladys : état, progression de l'impression, températures de la buse et du plateau, temps restant estimé. Tout reste sur votre réseau local : ni cloud, ni compte.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+1. Donnez une adresse IP fixe à l'imprimante (réglages de la box) et notez-la.
+2. Ouvrez la configuration de l'intégration dans Gladys et saisissez l'**adresse IP de l'imprimante** (port 8899 par défaut).
+3. Appuyez sur **Tester la connexion**, puis ajoutez l'imprimante depuis l'écran de découverte.
 
-## Utilisation
+L'imprimante est lue à l'intervalle choisi (une minute minimum). Compatible avec les imprimantes parlant le protocole réseau FlashPrint (Adventurer, Finder, Guider...).
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+## Appareils
 
-## Aide
+Un appareil par imprimante : état (prête, impression, pause, chauffe, terminée, hors ligne), progression (%), température de la buse, température du plateau et temps restant (minutes, estimé d'après le rythme de l'impression).
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-flashforge/issues).
+## Scènes et tableaux de bord
+
+- Déclencheurs : **Impression démarrée**, **Impression terminée** (variable : nom du fichier) et **Imprimante injoignable**.
+- Action : **Lire l'imprimante maintenant**, avec état, progression et températures en sorties.
+- Widget : **Imprimante 3D**, avec des tuiles en direct et un bouton de rafraîchissement.

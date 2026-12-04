@@ -1,21 +1,21 @@
 # Flashforge
 
-Integración de Flashforge para Gladys Assistant.
-
-## Instalación
-
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Flashforge** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+Siga su impresora 3D Flashforge desde Gladys: estado, progreso de la impresión, temperaturas de la boquilla y de la cama, y tiempo restante estimado. Todo queda en su red local: sin nube ni cuenta.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+1. Asigne una dirección IP fija a la impresora (ajustes del router) y anótela.
+2. Abra la configuración de la integración en Gladys e introduzca la **dirección IP de la impresora** (puerto 8899 por defecto).
+3. Pulse **Probar la conexión** y añada la impresora desde la pantalla de descubrimiento.
 
-## Uso
+La impresora se lee en el intervalo elegido (mínimo un minuto). Compatible con impresoras que usan el protocolo de red FlashPrint (Adventurer, Finder, Guider...).
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+## Dispositivos
 
-## Ayuda
+Un dispositivo por impresora: estado (lista, imprimiendo, en pausa, calentando, terminada, sin conexión), progreso (%), temperatura de la boquilla, temperatura de la cama y tiempo restante (minutos, estimado según el ritmo de la impresión).
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-flashforge/issues).
+## Escenas y paneles
+
+- Disparadores: **Impresión iniciada**, **Impresión terminada** (variable: nombre del archivo) e **Impresora inaccesible**.
+- Acción: **Leer la impresora ahora**, con estado, progreso y temperaturas como salidas.
+- Widget: **Impresora 3D**, con mosaicos en directo y un botón de actualización.

@@ -4,175 +4,306 @@
   "name": "Flashforge",
   "description": {
     "en": "Flashforge 3D printers: status, progress, temperatures, remaining time",
-    "fr": "Intégration Flashforge pour Gladys Assistant.",
-    "de": "Flashforge-Integration für Gladys Assistant.",
-    "es": "Integración de Flashforge para Gladys Assistant."
+    "fr": "Imprimantes 3D Flashforge : état, progression, températures, temps restant",
+    "de": "Flashforge-3D-Drucker: Status, Fortschritt, Temperaturen und Restzeit",
+    "es": "Impresoras 3D Flashforge: estado, progreso, temperaturas y tiempo restante"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-flashforge:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-flashforge/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The printer is read on your home network (port 8899): no cloud, no account. Give its IP address, found on its touch screen or in your router.",
+        "fr": "L'imprimante est lue sur votre réseau local (port 8899) : ni cloud, ni compte. Indiquez son adresse IP, visible sur son écran ou dans votre box.",
+        "de": "Der Drucker wird in Ihrem Heimnetz gelesen (Port 8899): keine Cloud, kein Konto. Geben Sie seine IP-Adresse an, sichtbar am Display oder im Router.",
+        "es": "La impresora se lee en su red local (puerto 8899): sin nube ni cuenta. Indique su dirección IP, visible en su pantalla o en el router."
+      }
     },
     {
-      "key": "latitude",
+      "key": "printer_host",
+      "type": "string",
+      "label": {
+        "en": "Printer IP address",
+        "fr": "Adresse IP de l'imprimante",
+        "de": "IP-Adresse des Druckers",
+        "es": "Dirección IP de la impresora"
+      },
+      "description": {
+        "en": "Fixed IP address (or host name) of the printer.",
+        "fr": "Adresse IP fixe (ou nom d'hôte) de l'imprimante.",
+        "de": "Feste IP-Adresse (oder Hostname) des Druckers.",
+        "es": "Dirección IP fija (o nombre de host) de la impresora."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "printer_port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Printer port",
+        "fr": "Port de l'imprimante",
+        "de": "Druckerport",
+        "es": "Puerto de la impresora"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "TCP port of the printer (8899 unless you changed it).",
+        "fr": "Port TCP de l'imprimante (8899 sauf modification).",
+        "de": "TCP-Port des Druckers (8899, sofern nicht geändert).",
+        "es": "Puerto TCP de la impresora (8899 salvo cambio)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 8899,
+      "min": 1,
+      "max": 65535
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the printer is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'imprimante, en secondes (une minute minimum).",
+        "de": "Wie oft der Drucker gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la impresora, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "print_started",
+      "label": {
+        "en": "Print started",
+        "fr": "Impression démarrée",
+        "de": "Druck gestartet",
+        "es": "Impresión iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The printer started a print job.",
+        "fr": "L'imprimante a démarré une impression.",
+        "de": "Der Drucker hat einen Druck gestartet.",
+        "es": "La impresora ha iniciado una impresión."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Printer",
+            "fr": "Imprimante",
+            "de": "Drucker",
+            "es": "Impresora"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "file",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "File name",
+            "fr": "Nom du fichier",
+            "de": "Dateiname",
+            "es": "Nombre del archivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "print_finished",
+      "label": {
+        "en": "Print finished",
+        "fr": "Impression terminée",
+        "de": "Druck beendet",
+        "es": "Impresión terminada"
+      },
+      "description": {
+        "en": "The printer finished a print job.",
+        "fr": "L'imprimante a terminé une impression.",
+        "de": "Der Drucker hat einen Druck beendet.",
+        "es": "La impresora ha terminado una impresión."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Printer",
+            "fr": "Imprimante",
+            "de": "Drucker",
+            "es": "Impresora"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "file",
+          "type": "string",
+          "label": {
+            "en": "File name",
+            "fr": "Nom du fichier",
+            "de": "Dateiname",
+            "es": "Nombre del archivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "printer_offline",
+      "label": {
+        "en": "Printer unreachable",
+        "fr": "Imprimante injoignable",
+        "de": "Drucker nicht erreichbar",
+        "es": "Impresora inaccesible"
+      },
+      "description": {
+        "en": "The printer stopped answering on the network.",
+        "fr": "L'imprimante ne répond plus sur le réseau.",
+        "de": "Der Drucker antwortet im Netzwerk nicht mehr.",
+        "es": "La impresora ya no responde en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Printer",
+            "fr": "Imprimante",
+            "de": "Drucker",
+            "es": "Impresora"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_printer",
+      "label": {
+        "en": "Read the printer now",
+        "fr": "Lire l'imprimante maintenant",
+        "de": "Drucker jetzt auslesen",
+        "es": "Leer la impresora ahora"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read status, progress and temperatures right away.",
+        "fr": "Lit tout de suite l'état, la progression et les températures.",
+        "de": "Liest Status, Fortschritt und Temperaturen sofort.",
+        "es": "Lee al instante el estado, el progreso y las temperaturas."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "fields": [],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "reachable",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Printer reachable",
+            "fr": "Imprimante joignable",
+            "de": "Drucker erreichbar",
+            "es": "Impresora accesible"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "progress",
+          "type": "number",
+          "label": {
+            "en": "Progress (%)",
+            "fr": "Progression (%)",
+            "de": "Fortschritt (%)",
+            "es": "Progreso (%)"
+          }
+        },
+        {
+          "key": "nozzle_temperature",
+          "type": "number",
+          "label": {
+            "en": "Nozzle temperature",
+            "fr": "Température de la buse",
+            "de": "Düsentemperatur",
+            "es": "Temperatura de la boquilla"
+          }
+        },
+        {
+          "key": "bed_temperature",
+          "type": "number",
+          "label": {
+            "en": "Bed temperature",
+            "fr": "Température du plateau",
+            "de": "Betttemperatur",
+            "es": "Temperatura de la cama"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "printer_status",
+      "label": {
+        "en": "3D printer",
+        "fr": "Imprimante 3D",
+        "de": "3D-Drucker",
+        "es": "Impresora 3D"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Status, progress, temperatures and remaining time of the printer.",
+        "fr": "État, progression, températures et temps restant de l'imprimante.",
+        "de": "Status, Fortschritt, Temperaturen und Restzeit des Druckers.",
+        "es": "Estado, progreso, temperaturas y tiempo restante de la impresora."
+      },
+      "icon": "printer",
       "action_timeout_seconds": 15
     }
   ]
