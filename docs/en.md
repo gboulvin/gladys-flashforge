@@ -1,21 +1,21 @@
 # Flashforge
 
-Flashforge 3D printers: status, progress, temperatures, remaining time
+Follow your Flashforge 3D printer from Gladys: status, print progress, nozzle and bed temperatures and the estimated remaining time. Everything stays on your home network: no cloud, no account.
 
-## Installation
+## Setup
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Flashforge** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+1. Give the printer a fixed IP address (router settings) and note it.
+2. Open the integration settings in Gladys and enter the **printer IP address** (port 8899 by default).
+3. Press **Test the connection**, then add the printer from the discovery screen.
 
-## Configuration
+The printer is read at the interval you choose (one minute minimum). Compatible with the printers speaking the FlashPrint network protocol (Adventurer, Finder, Guider...).
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+## Devices
 
-## Usage
+One device per printer with: status (ready, printing, paused, heating, completed, offline), progress (%), nozzle temperature, bed temperature and remaining time (minutes, estimated from the pace of the print).
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+## Scenes and dashboards
 
-## Help
-
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-flashforge/issues).
+- Triggers: **Print started**, **Print finished** (variable: file name) and **Printer unreachable**.
+- Action: **Read the printer now**, with status, progress and temperatures as outputs.
+- Widget: **3D printer**, with live tiles and a refresh button.

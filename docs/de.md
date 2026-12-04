@@ -1,21 +1,21 @@
 # Flashforge
 
-Flashforge-Integration für Gladys Assistant.
+Verfolgen Sie Ihren Flashforge-3D-Drucker in Gladys: Status, Druckfortschritt, Düsen- und Betttemperatur sowie die geschätzte Restzeit. Alles bleibt in Ihrem Heimnetz: keine Cloud, kein Konto.
 
-## Installation
+## Einrichtung
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Flashforge** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+1. Geben Sie dem Drucker eine feste IP-Adresse (Router-Einstellungen) und notieren Sie sie.
+2. Öffnen Sie die Integrationseinstellungen in Gladys und tragen Sie die **IP-Adresse des Druckers** ein (Standardport 8899).
+3. Drücken Sie **Verbindung testen** und fügen Sie den Drucker dann im Suchbildschirm hinzu.
 
-## Konfiguration
+Der Drucker wird im gewählten Intervall gelesen (mindestens eine Minute). Geeignet für Drucker mit dem FlashPrint-Netzwerkprotokoll (Adventurer, Finder, Guider ...).
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+## Geräte
 
-## Verwendung
+Ein Gerät pro Drucker: Status (bereit, druckt, pausiert, heizt, fertig, offline), Fortschritt (%), Düsentemperatur, Betttemperatur und Restzeit (Minuten, aus dem Druckfortschritt geschätzt).
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+## Szenen und Dashboards
 
-## Hilfe
-
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-flashforge/issues).
+- Auslöser: **Druck gestartet**, **Druck beendet** (Variable: Dateiname) und **Drucker nicht erreichbar**.
+- Aktion: **Drucker jetzt auslesen**, mit Status, Fortschritt und Temperaturen als Ausgaben.
+- Widget: **3D-Drucker**, mit Live-Kacheln und einer Aktualisieren-Schaltfläche.
